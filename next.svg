@@ -1,1 +1,148 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 394 80"><path fill="#000" d="M262 0h68.5v12.7h-27.2v66.6h-13.6V12.7H262V0ZM149 0v12.7H94v20.4h44.3v12.6H94v21h55v12.6H80.5V0h68.7zm34.3 0h-17.8l63.8 79.4h17.9l-32-39.7 32-39.6h-17.9l-23 28.6-23-28.6zm18.3 56.7-9-11-27.1 33.7h17.8l18.3-22.7z"/><path fill="#000" d="M81 79.3 17 0H0v79.3h13.6V17l50.2 62.3H81Zm252.6-.4c-1 0-1.8-.4-2.5-1s-1.1-1.6-1.1-2.6.3-1.8 1-2.5 1.6-1 2.6-1 1.8.3 2.5 1a3.4 3.4 0 0 1 .6 4.3 3.7 3.7 0 0 1-3 1.8zm23.2-33.5h6v23.3c0 2.1-.4 4-1.3 5.5a9.1 9.1 0 0 1-3.8 3.5c-1.6.8-3.5 1.3-5.7 1.3-2 0-3.7-.4-5.3-1s-2.8-1.8-3.7-3.2c-.9-1.3-1.4-3-1.4-5h6c.1.8.3 1.6.7 2.2s1 1.2 1.6 1.5c.7.4 1.5.5 2.4.5 1 0 1.8-.2 2.4-.6a4 4 0 0 0 1.6-1.8c.3-.8.5-1.8.5-3V45.5zm30.9 9.1a4.4 4.4 0 0 0-2-3.3 7.5 7.5 0 0 0-4.3-1.1c-1.3 0-2.4.2-3.3.5-.9.4-1.6 1-2 1.6a3.5 3.5 0 0 0-.3 4c.3.5.7.9 1.3 1.2l1.8 1 2 .5 3.2.8c1.3.3 2.5.7 3.7 1.2a13 13 0 0 1 3.2 1.8 8.1 8.1 0 0 1 3 6.5c0 2-.5 3.7-1.5 5.1a10 10 0 0 1-4.4 3.5c-1.8.8-4.1 1.2-6.8 1.2-2.6 0-4.9-.4-6.8-1.2-2-.8-3.4-2-4.5-3.5a10 10 0 0 1-1.7-5.6h6a5 5 0 0 0 3.5 4.6c1 .4 2.2.6 3.4.6 1.3 0 2.5-.2 3.5-.6 1-.4 1.8-1 2.4-1.7a4 4 0 0 0 .8-2.4c0-.9-.2-1.6-.7-2.2a11 11 0 0 0-2.1-1.4l-3.2-1-3.8-1c-2.8-.7-5-1.7-6.6-3.2a7.2 7.2 0 0 1-2.4-5.7 8 8 0 0 1 1.7-5 10 10 0 0 1 4.3-3.5c2-.8 4-1.2 6.4-1.2 2.3 0 4.4.4 6.2 1.2 1.8.8 3.2 2 4.3 3.4 1 1.4 1.5 3 1.5 5h-5.8z"/></svg>
+// ============================================================
+// CONFIGURACIÓN DEL SITIO — LA CASITA
+// Edita aquí los datos del negocio. No necesitas tocar nada más
+// para cambiar el teléfono, dirección, horarios o redes sociales.
+// ============================================================
+
+export const siteConfig = {
+  nombre: "La Casita",
+  eslogan: "Equipamiento Gastronómico Puerto Montt",
+  whatsapp: "56983439426", // sin +, sin espacios
+  direccion: "Puerto Montt, Región de Los Lagos, Chile",
+  horario: "Lunes a Viernes 9:00 - 18:30 · Sábado 9:30 - 13:30",
+  email: "contacto@lacasita.cl",
+  instagram: "https://instagram.com/lacasita.pm",
+  facebook: "https://facebook.com/lacasita.pm",
+  // Coordenadas de ejemplo (centro de Puerto Montt) — reemplaza por tu dirección real
+  mapaLat: -41.4693,
+  mapaLng: -72.9424,
+};
+
+export function whatsappLink(mensaje: string) {
+  const texto = encodeURIComponent(mensaje);
+  return `https://wa.me/${siteConfig.whatsapp}?text=${texto}`;
+}
+
+export type Producto = {
+  id: string;
+  nombre: string;
+  categoriaId: string;
+  precio?: string; // opcional, déjalo vacío si prefieres "Cotizar"
+  descripcion: string;
+  ficha: string[];
+};
+
+export type Categoria = {
+  id: string;
+  nombre: string;
+  descripcion: string;
+  emoji: string;
+};
+
+export const categorias: Categoria[] = [
+  {
+    id: "hornos",
+    nombre: "Hornos",
+    descripcion: "Hornos convectores, de pizza y panaderos industriales.",
+    emoji: "🔥",
+  },
+  {
+    id: "freidoras",
+    nombre: "Freidoras",
+    descripcion: "Freidoras a gas y eléctricas para alto volumen.",
+    emoji: "🍟",
+  },
+  {
+    id: "refrigeracion",
+    nombre: "Refrigeración",
+    descripcion: "Cámaras, refrigeradores y congeladores comerciales.",
+    emoji: "❄️",
+  },
+];
+
+// Productos de ejemplo — reemplaza por tu catálogo real (fotos, precios, fichas técnicas)
+export const productos: Producto[] = [
+  {
+    id: "horno-convector-10-bandejas",
+    nombre: "Horno Convector 10 Bandejas",
+    categoriaId: "hornos",
+    precio: "",
+    descripcion:
+      "Horno convector eléctrico de 10 bandejas, ideal para panaderías y pastelerías de mediano volumen.",
+    ficha: [
+      "Capacidad: 10 bandejas 60x40 cm",
+      "Alimentación: eléctrica trifásica",
+      "Control: panel digital",
+      "Incluye humidificación",
+    ],
+  },
+  {
+    id: "horno-pizza-industrial",
+    nombre: "Horno de Pizza Industrial",
+    categoriaId: "hornos",
+    precio: "",
+    descripcion:
+      "Horno a gas de piso refractario para pizzerías, alta retención de calor.",
+    ficha: [
+      "Capacidad: 4 pizzas de 30 cm",
+      "Alimentación: gas licuado o natural",
+      "Piso: refractario",
+      "Temperatura máxima: 450°C",
+    ],
+  },
+  {
+    id: "freidora-doble-canasto",
+    nombre: "Freidora Doble Canasto",
+    categoriaId: "freidoras",
+    precio: "",
+    descripcion:
+      "Freidora industrial de dos canastos, pensada para locales de comida rápida.",
+    ficha: [
+      "Capacidad: 2 x 8 litros de aceite",
+      "Alimentación: gas",
+      "Termostato de seguridad",
+      "Estructura acero inoxidable",
+    ],
+  },
+  {
+    id: "freidora-electrica-compacta",
+    nombre: "Freidora Eléctrica Compacta",
+    categoriaId: "freidoras",
+    precio: "",
+    descripcion:
+      "Freidora eléctrica de un canasto, ideal para espacios reducidos.",
+    ficha: [
+      "Capacidad: 8 litros",
+      "Alimentación: 220V monofásica",
+      "Control de temperatura ajustable",
+    ],
+  },
+  {
+    id: "camara-refrigerada-modular",
+    nombre: "Cámara Refrigerada Modular",
+    categoriaId: "refrigeracion",
+    precio: "",
+    descripcion:
+      "Cámara de frío modular, se adapta al espacio disponible en tu local.",
+    ficha: [
+      "Panel aislante de poliuretano",
+      "Unidad condensadora incluida",
+      "Rango de temperatura: 0°C a 8°C",
+      "Instalación disponible en Puerto Montt",
+    ],
+  },
+  {
+    id: "refrigerador-vertical-2-puertas",
+    nombre: "Refrigerador Vertical 2 Puertas",
+    categoriaId: "refrigeracion",
+    precio: "",
+    descripcion:
+      "Refrigerador de acero inoxidable con dos puertas, para cocinas y restaurantes.",
+    ficha: [
+      "Capacidad: 1300 litros",
+      "Alimentación: 220V",
+      "Control digital de temperatura",
+      "Estantes regulables en altura",
+    ],
+  },
+];

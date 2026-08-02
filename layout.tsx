@@ -1,20 +1,26 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Categorias from "./components/Categorias";
+import Productos from "./components/Productos";
+import Nexa from "./components/Nexa";
+import Contacto from "./components/Contacto";
+import WhatsappFloat from "./components/WhatsappFloat";
 
-export const metadata: Metadata = {
-  title: "La Casita | Equipamiento Gastronómico Puerto Montt",
-  description:
-    "Hornos, freidoras y refrigeración industrial en Puerto Montt y la Región de Los Lagos. Cotiza por WhatsApp.",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Home() {
   return (
-    <html lang="es" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
+    <>
+      <Header />
+      <main className="flex-1">
+        <Hero />
+        <Categorias />
+        <Productos />
+        <Nexa />
+        <Contacto />
+      </main>
+      <footer className="bg-neutral-950 px-4 py-6 text-center text-xs text-neutral-500">
+        © {new Date().getFullYear()} La Casita — Equipamiento Gastronómico Puerto Montt
+      </footer>
+      <WhatsappFloat />
+    </>
   );
 }

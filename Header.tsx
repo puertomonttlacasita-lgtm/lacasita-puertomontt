@@ -1,48 +1,87 @@
-import Link from "next/link";
+"use client";
+
+import { useState } from "react";
 import { siteConfig, whatsappLink } from "../site-config";
 
-export default function Header() {
+export default function Contacto() {
+  const [nombre, setNombre] = useState("");
+  const [mensaje, setMensaje] = useState("");
+
+  const enviarPorWhatsapp = () => {
+    const texto = `Hola, soy ${nombre || "un cliente"}. ${
+      mensaje || "Quiero más información."
+    }`;
+    window.open(whatsappLink(texto), "_blank", "noopener,noreferrer");
+  };
+
   return (
-    <header className="sticky top-0 z-40 border-b border-black/10 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-        <Link href="#inicio" className="flex items-center gap-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-600 text-lg font-bold text-white">
-            LC
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-lg font-bold text-neutral-900">
-              {siteConfig.nombre}
-            </span>
-            <span className="text-xs text-neutral-500">
-              {siteConfig.eslogan}
-            </span>
-          </span>
-        </Link>
+    <section id="contacto" className="bg-neutral-900 px-4 py-16 text-white">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 md:grid-cols-2">
+        <div>
+          <h2 className="text-2xl font-bold">Contáctanos</h2>
+          <p className="mt-2 text-sm text-neutral-400">
+            Cuéntanos qué necesitas y te respondemos a la brevedad.
+          </p>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-neutral-700 md:flex">
-          <a href="#categorias" className="hover:text-orange-600">
-            Categorías
-          </a>
-          <a href="#productos" className="hover:text-orange-600">
-            Productos
-          </a>
-          <a href="#nexa" className="hover:text-orange-600">
-            Pregúntale a NEXA
-          </a>
-          <a href="#contacto" className="hover:text-orange-600">
-            Contacto
-          </a>
-        </nav>
+          <div className="mt-6 flex flex-col gap-3">
+            <input
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+              placeholder="Tu nombre"
+              className="rounded-lg border border-neutral-700 bg-neutral-800 px-4 py-3 text-sm outline-none focus:border-orange-500"
+            />
+            <textarea
+              value={mensaje}
+              onChange={(e) => setMensaje(e.target.value)}
+              placeholder="¿Qué equipo estás buscando?"
+              rows={4}
+              className="rounded-lg border border-neutral-700 bg-neutral-800 px-4 py-3 text-sm outline-none focus:border-orange-500"
+            />
+            <button
+              onClick={enviarPorWhatsapp}
+              className="rounded-full bg-green-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-green-700"
+            >
+              Enviar por WhatsApp
+            </button>
+          </div>
+        </div>
 
-        <a
-          href={whatsappLink("Hola, quiero cotizar equipamiento gastronómico")}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden items-center gap-2 rounded-full bg-green-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-700 sm:flex"
-        >
-          WhatsApp
-        </a>
+        <div className="flex flex-col gap-4">
+          <div className="overflow-hidden rounded-2xl border border-neutral-700">
+            <iframe
+              title="Mapa"
+              className="h-56 w-full grayscale"
+              loading="lazy"
+              src={`https://www.google.com/maps?q=${siteConfig.mapaLat},${siteConfig.mapaLng}&z=14&output=embed`}
+            />
+          </div>
+
+          <div className="space-y-2 text-sm text-neutral-300">
+            <p>📍 {siteConfig.direccion}</p>
+            <p>🕐 {siteConfig.horario}</p>
+            <p>✉️ {siteConfig.email}</p>
+          </div>
+
+          <div className="flex gap-4 pt-2 text-sm">
+            <a
+              href={siteConfig.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-neutral-300 hover:text-orange-500"
+            >
+              Instagram
+            </a>
+            <a
+              href={siteConfig.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-neutral-300 hover:text-orange-500"
+            >
+              Facebook
+            </a>
+          </div>
+        </div>
       </div>
-    </header>
+    </section>
   );
 }

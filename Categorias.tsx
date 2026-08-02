@@ -1,31 +1,32 @@
-import { categorias } from "../site-config";
+import { categorias, productos } from "../site-config";
+import ProductoCard from "./ProductoCard";
 
-export default function Categorias() {
+export default function Productos() {
   return (
-    <section id="categorias" className="mx-auto max-w-6xl px-4 py-16">
-      <h2 className="text-center text-2xl font-bold text-neutral-900 md:text-3xl">
-        Categorías
-      </h2>
-      <p className="mx-auto mt-2 max-w-lg text-center text-sm text-neutral-500">
-        Elige una categoría para ver el catálogo completo.
-      </p>
+    <section id="productos" className="bg-neutral-50 px-4 py-16">
+      <div className="mx-auto max-w-6xl">
+        {categorias.map((cat) => {
+          const productosCategoria = productos.filter(
+            (p) => p.categoriaId === cat.id
+          );
+          if (productosCategoria.length === 0) return null;
 
-      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-        {categorias.map((cat) => (
-          <a
-            key={cat.id}
-            href={`#productos-${cat.id}`}
-            className="group rounded-2xl border border-neutral-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-md"
-          >
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-orange-100 text-2xl">
-              {cat.emoji}
+          return (
+            <div key={cat.id} id={`productos-${cat.id}`} className="mb-16 last:mb-0">
+              <div className="mb-6 flex items-center gap-3">
+                <span className="text-2xl">{cat.emoji}</span>
+                <h2 className="text-xl font-bold text-neutral-900 md:text-2xl">
+                  {cat.nombre}
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {productosCategoria.map((producto) => (
+                  <ProductoCard key={producto.id} producto={producto} />
+                ))}
+              </div>
             </div>
-            <h3 className="text-lg font-semibold text-neutral-900 group-hover:text-orange-600">
-              {cat.nombre}
-            </h3>
-            <p className="mt-2 text-sm text-neutral-500">{cat.descripcion}</p>
-          </a>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

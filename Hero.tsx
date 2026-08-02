@@ -1,41 +1,42 @@
-import { whatsappLink } from "../site-config";
+import { Producto, whatsappLink } from "../site-config";
 
-export default function Hero() {
+export default function ProductoCard({ producto }: { producto: Producto }) {
   return (
-    <section
-      id="inicio"
-      className="bg-gradient-to-b from-orange-50 to-white px-4 py-16 md:py-24"
-    >
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center">
-        <span className="rounded-full bg-orange-100 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-orange-700">
-          Puerto Montt · Región de Los Lagos
-        </span>
-        <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight text-neutral-900 md:text-5xl">
-          Equipamiento Gastronómico Puerto Montt
-        </h1>
-        <p className="max-w-xl text-base text-neutral-600 md:text-lg">
-          Hornos industriales, freidoras y refrigeración comercial para
-          restaurantes, panaderías y hoteles de la Región de Los Lagos.
-        </p>
-        <div className="flex flex-col gap-3 sm:flex-row">
+    <div className="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition hover:shadow-md">
+      <div className="flex h-40 items-center justify-center bg-neutral-100 text-sm text-neutral-400">
+        Foto del producto
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <h3 className="text-base font-semibold text-neutral-900">
+          {producto.nombre}
+        </h3>
+        <p className="text-sm text-neutral-500">{producto.descripcion}</p>
+
+        <ul className="mt-1 space-y-1 text-xs text-neutral-500">
+          {producto.ficha.map((linea) => (
+            <li key={linea} className="flex gap-2">
+              <span className="text-orange-500">•</span>
+              {linea}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-auto flex items-center justify-between pt-3">
+          <span className="text-sm font-semibold text-neutral-800">
+            {producto.precio ? producto.precio : "Precio a cotizar"}
+          </span>
           <a
             href={whatsappLink(
-              "Hola, quiero cotizar equipamiento gastronómico"
+              `Hola, quiero cotizar: ${producto.nombre}`
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-green-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700"
+            className="rounded-full bg-green-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-green-700"
           >
             Cotizar por WhatsApp
           </a>
-          <a
-            href="#categorias"
-            className="rounded-full border border-neutral-300 px-6 py-3 text-sm font-semibold text-neutral-800 transition hover:border-orange-600 hover:text-orange-600"
-          >
-            Ver catálogo
-          </a>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
